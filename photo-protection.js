@@ -16,6 +16,10 @@ document.addEventListener('dragstart', event => {
   if (isPhotoTarget(event.target)) event.preventDefault();
 });
 
+document.addEventListener('selectstart', event => {
+  if (isPhotoTarget(event.target)) event.preventDefault();
+});
+
 document.addEventListener('auxclick', event => {
   if (isPhotoTarget(event.target)) event.preventDefault();
 });

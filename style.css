@@ -98,6 +98,7 @@ a:hover { color: var(--muted); }
 
 /* Discourage casual copying and dragging of portfolio images. */
 img {
+  -webkit-touch-callout: none;
   -webkit-user-drag: none;
   user-select: none;
   -webkit-user-select: none;
