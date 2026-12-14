@@ -19,6 +19,18 @@ const galleries = {
   ]
 };
 
+// Wrap individual photographs so their titles can appear as desktop-only
+// hover overlays without changing the mobile gallery.
+document.querySelectorAll('.gallery > img[data-caption]').forEach(img => {
+  const figure = document.createElement('figure');
+  const caption = document.createElement('figcaption');
+  figure.className = 'gallery-photo';
+  caption.textContent = img.dataset.caption;
+  caption.setAttribute('aria-hidden', 'true');
+  img.before(figure);
+  figure.append(img, caption);
+});
+
 const overlay = document.createElement('div');
 overlay.className = 'lightbox';
 overlay.innerHTML = `
